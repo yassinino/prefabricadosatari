@@ -3,7 +3,7 @@
     <?php
         $prod = Lunar\Models\Product::where('id', $price->priceable->product_id)->first();
 
-        $prod->collections[0]->translateAttribute('name');
+        $prod->collections->first()?->translateAttribute('name');
 
         $product_collections = $prod->collections->pluck('id');
 

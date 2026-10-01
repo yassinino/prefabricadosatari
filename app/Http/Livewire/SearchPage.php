@@ -31,8 +31,16 @@ class SearchPage extends Component
      */
     public function getResultsProperty()
     {
+        $term = '%'.mb_strtolower(trim((string) $this->term)).'%';
 
-        return Product::where('attribute_data', 'LIKE', "%{$this->term}%")->paginate(50);
+        // attribute_data is a JSON column (binary collation in MySQL), so lower it for a
+        // case-insensitive match. The SKU lives on the product variants, not on the product.
+        return Product::where(function ($query) use ($term) {
+            $query->whereRaw('LOWER(CAST(attribute_data AS CHAR)) LIKE ?', [$term])
+                ->orWhereHas('variants', function ($query) use ($term) {
+                    $query->whereRaw('LOWER(sku) LIKE ?', [$term]);
+                });
+        })->paginate(50);
     }
 
     public function render()
