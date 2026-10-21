@@ -72,7 +72,7 @@
 
                                 <p>
                                 Showroom: <br>
-                                    Cami dels Catalans N:4, 43330 Riudoms, Tarragona <br>
+                                    Riudoms, Tarragona <br>
                                     Telefon / WhatsApp: (+34) 661 015 962
                                 </p>
                             </div>
