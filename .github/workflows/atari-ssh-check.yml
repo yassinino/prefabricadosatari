@@ -12,13 +12,22 @@ jobs:
       - name: Verify host and Laravel directory
         env:
           SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.HOSTINGER_SSH_PASSPHRASE }}
         run: |
           set -euo pipefail
           umask 077
           d=$(mktemp -d)
           trap 'rm -rf "$d"' EXIT
           printf '%s\n' "$SSH_KEY" > "$d/key"
-          keyfp=$(ssh-keygen -y -P '' -f "$d/key" | ssh-keygen -lf - -E sha256 | awk '{print $2}')
+          test -n "$SSH_PASSPHRASE"
+          printf '%s\n' '#!/bin/sh' 'printf "%s\\n" "$SSH_PASSPHRASE"' > "$d/askpass"
+          chmod 700 "$d/askpass"
+          eval "$(ssh-agent -s)" >/dev/null
+          trap 'ssh-agent -k >/dev/null; rm -rf "$d"' EXIT
+          SSH_ASKPASS="$d/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY=:0 ssh-add "$d/key" </dev/null
+          unset SSH_PASSPHRASE SSH_KEY
+          ssh-add -L > "$d/key.pub"
+          keyfp=$(ssh-keygen -lf "$d/key.pub" -E sha256 | awk '{print $2}')
           if [ "$keyfp" != 'SHA256:yi1XGHZ1TX4LDKG8/5QXHetA7piwEJPXZwlou/PCYBE' ]; then
             echo 'DEPLOY_KEY_MISMATCH'
             exit 1
@@ -27,4 +36,4 @@ jobs:
           ssh-keyscan -T 10 -p 65002 -t ed25519 141.136.43.121 > "$d/known_hosts" 2>/dev/null
           fp=$(ssh-keygen -lf "$d/known_hosts" -E sha256 | awk '{print $2}' | sort -u)
           test "$fp" = 'SHA256:+TlhvRBJqtj1jSZBAaA6hw/Ub3F+Pmi6oOyNCy66mDQ'
-          ssh -i "$d/key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$d/known_hosts" -o ConnectTimeout=15 -p 65002 u700397088@141.136.43.121 'cd "$HOME/domains/prefabricadosatari.com/public_html" && test -f artisan && git rev-parse --is-inside-work-tree >/dev/null && echo SSH_AND_LARAVEL_OK'
+          ssh -i "$d/key.pub" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$d/known_hosts" -o ConnectTimeout=15 -p 65002 u700397088@141.136.43.121 'cd "$HOME/domains/prefabricadosatari.com/public_html" && test -f artisan && git rev-parse --is-inside-work-tree >/dev/null && echo SSH_AND_LARAVEL_OK'
