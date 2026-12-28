@@ -3,7 +3,7 @@
                 <div class="container">
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h2 style="font-size: 35px;">Sobre Nosotros</h2>
+                        <h2 style="font-size: 35px;">Fabricantes de vallas prefabricadas de hormigón</h2>
                     </div>
                     <!-- TITLE END -->                	
                     <div class="row p-b40">
@@ -73,12 +73,12 @@
                                 <p>
                                 Showroom: <br>
                                     Riudoms, Tarragona <br>
-                                    Telefon / WhatsApp: (+34) 661 015 962
+                                    Teléfono / WhatsApp: (+34) 661 015 962
                                 </p>
                             </div>
                             <div class="col-md-6">
-                                <p>Prefabricados Atari sl es una empresa con la actividad de producir vallas prefabricadas de hormigón, revestimientos y decoración de jardin, puertas y vallas metálicas.</p>
-                                <p>La tecnología e innovación invertida a lo largo de los años en el proceso de fabricación y diseño de los paneles dan como resultado elementos prefabricados de vallado de la mejor calidad, con una estética especial y moderna acorde a las exigencias de nuestros clientes.</p>
+                                <p>Prefabricados Atari, S.L. fabrica y comercializa vallas prefabricadas de hormigón desde Riudoms (Tarragona), con soluciones de cerramiento modular para fincas, viviendas y empresas.</p>
+                                <p>La tecnología y la innovación incorporadas a lo largo de los años en el proceso de fabricación y diseño de los paneles dan como resultado elementos prefabricados de vallado de la mejor calidad, con una estética especial y moderna acorde a las exigencias de nuestros clientes.</p>
                                 <p>Todo esto convierte a Prefabricados Atari SL en un proveedor premium en el mercado de vallas prefabricadas de hormigón.</p>
                             </div>
 
