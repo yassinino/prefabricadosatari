@@ -18,6 +18,12 @@ jobs:
           d=$(mktemp -d)
           trap 'rm -rf "$d"' EXIT
           printf '%s\n' "$SSH_KEY" > "$d/key"
+          keyfp=$(ssh-keygen -y -P '' -f "$d/key" | ssh-keygen -lf - -E sha256 | awk '{print $2}')
+          if [ "$keyfp" != 'SHA256:yi1XGHZ1TX4LDKG8/5QXHetA7piwEJPXZwlou/PCYBE' ]; then
+            echo 'DEPLOY_KEY_MISMATCH'
+            exit 1
+          fi
+          echo 'DEPLOY_KEY_MATCH'
           ssh-keyscan -T 10 -p 65002 -t ed25519 141.136.43.121 > "$d/known_hosts" 2>/dev/null
           fp=$(ssh-keygen -lf "$d/known_hosts" -E sha256 | awk '{print $2}' | sort -u)
           test "$fp" = 'SHA256:+TlhvRBJqtj1jSZBAaA6hw/Ub3F+Pmi6oOyNCy66mDQ'
