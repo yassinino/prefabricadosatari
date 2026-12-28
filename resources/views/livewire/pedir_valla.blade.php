@@ -12,7 +12,7 @@
                                 <h3>1- Elige el modelo de valla </h3>
                                 <p>
                                 Visita nuestra tienda online y elige tu modelo de valla favorito entre las 4 líneas de diseño: Modern Line , Simple Line, Aero Line o Nature Line. <br>
-                                Contamos con más de 300 diseños de paneles únicos que tienen diferentes tamaños y dimensiones. Algunos con paneles de una sola cara y dobles que dan como resultado una valla de doble cara. Esto se prefiere para el lado de la calle de la cerramiento  entre vecinos que contribuyen igualmente al precio de la cerramiento.
+                                Contamos con más de 300 diseños de paneles únicos que tienen diferentes tamaños y dimensiones. Algunos con paneles de una sola cara y dobles que dan como resultado una valla de doble cara. Esto se prefiere para el lado de la calle del cerramiento  entre vecinos que contribuyen igualmente al precio del cerramiento.
 
                                 </p>
 
