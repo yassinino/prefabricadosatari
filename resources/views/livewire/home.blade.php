@@ -47,7 +47,7 @@
                                             <div class="icon-content">
                                                 <h5 class="wt-tilte text-uppercase m-b0">MODERNO.</h5>
                                                 <p>
-                                                Los paneles de Prefabricados Atari SL se caracterizan por la cuidad de los detalles, bien perfilados, con una línea estética sencilla, moderna, resistente al paso del tiempo.</p>
+                                                Los paneles de Prefabricados Atari SL se caracterizan por el cuidado de los detalles, bien perfilados, con una línea estética sencilla, moderna, resistente al paso del tiempo.</p>
                                             </div>
                                         </div>
                                     </div>
