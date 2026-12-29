@@ -28,11 +28,27 @@
         $atariPath = request()->path();
         $atariLabel = str_replace('-', ' ', request()->segment(2) ?? $atariPath);
         $atariTitle = $atariTitles[$atariPath] ?? (request()->is('products/*') ? strtoupper($atariLabel) . ' · Ficha de producto' : (request()->is('vallas/*') ? 'Vallas ' : '') . ucwords($atariLabel));
+        $atariDescriptions = [
+            '/' => 'Fabricantes de vallas prefabricadas de hormigón en Tarragona. Paneles y pilares para parcelas, fincas y jardines. Suministro en toda España.',
+            'all-models' => 'Descubre el catálogo de vallas de hormigón prefabricado, modelos y acabados para tu cerramiento modular. Pide presupuesto de paneles y pilares.',
+            'pilares' => 'Pilares prefabricados de hormigón para vallados modulares. Consulta los modelos y elige los adecuados para los paneles de tu cerramiento.',
+            'about-us' => 'Conoce Prefabricados Atari, fabricante de vallas de hormigón en Tarragona. Asesoramiento para elegir modelos, calcular material y pedir presupuesto.',
+            'transporte' => 'Consulta el transporte y descarga de tu vallado prefabricado. Calculamos los portes según destino, peso y acceso de la obra.',
+            'contact' => 'Pide presupuesto de vallas prefabricadas de hormigón por teléfono, correo o WhatsApp. Indícanos medidas, modelo y código postal.',
+            'calculadora-vallados' => 'Calcula cuántos paneles y pilares necesitas para tu vallado modular de hormigón. Introduce la longitud y altura del cerramiento.',
+            'instalacion-de-valla' => 'Consulta cómo se instalan los paneles y pilares de un vallado modular de hormigón y qué documentación necesitas para la obra.',
+            'pedir-valla' => 'Consulta los pasos para solicitar un presupuesto de vallado, confirmar el pedido y coordinar el suministro de paneles y pilares.',
+            'galerie' => 'Descubre ejemplos de cerramientos y vallas prefabricadas de hormigón de Prefabricados Atari para fincas, parcelas y jardines.',
+        ];
+        $atariDescription = $atariDescriptions[$atariPath] ?? $atariTitle . '. Consulta los modelos, características y presupuesto de Prefabricados Atari.';
     @endphp
+    @if (request()->is('login', 'register', 'logout', 'checkout', 'checkout/*', 'mis-favoritos', 'search'))
+        <meta name="robots" content="noindex, follow">
+    @endif
     <title>{{ $atariTitle }} | Prefabricados Atari</title>
     <meta
         name="description"
-        content="{{ $atariTitle }}. Fabricamos paneles y pilares de hormigón en Tarragona. Suministro en toda España. Solicita presupuesto de material y transporte."
+        content="{{ $atariDescription }}"
     >
     <link rel="stylesheet" type="text/css" href="{{ url('css/bootstrap.min.css') }}"><!-- BOOTSTRAP STYLE SHEET -->
     <link rel="stylesheet" type="text/css" href="{{ url('css/fontawesome/css/font-awesome.min.css') }}"><!-- FONTAWESOME STYLE SHEET -->
