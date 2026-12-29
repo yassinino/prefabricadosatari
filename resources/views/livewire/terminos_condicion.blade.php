@@ -11,7 +11,7 @@
                             <div class="col-md-12">
                                 <h3>1. Introducción</h3>
                                 <p>
-                                Las presentes condiciones generales de uso de la página web, regulan los términos y condiciones de acceso y uso de todocelosias.es, propiedad de Prefabricados Atari, S.L., con domicilio fiscal en Cami Dels Catalans N4, 43330 Riudoms (Tarragona) y con Código de Identificación Fiscal número B13921135, Inscrita en el Registro Mercantil deTarragona: Tomo 3386, Libro 0, Folio 1, Hoja T-60709, Inscripción 1, en adelante, «la Empresa», que el usuario del Portal deberá leer y aceptar para usar todos los servicios e información que se facilitan desde el portal. El mero acceso y/o utilización del portal, de todos o parte de sus contenidos y/o servicios significa la plena aceptación de las presentes condiciones generales de uso.
+                                Las presentes condiciones generales de uso de la página web, regulan los términos y condiciones de acceso y uso de prefabricadosatari.com, propiedad de Prefabricados Atari, S.L., con domicilio fiscal en Cami Dels Catalans N4, 43330 Riudoms (Tarragona) y con Código de Identificación Fiscal número B13921135, Inscrita en el Registro Mercantil deTarragona: Tomo 3386, Libro 0, Folio 1, Hoja T-60709, Inscripción 1, en adelante, «la Empresa», que el usuario del Portal deberá leer y aceptar para usar todos los servicios e información que se facilitan desde el portal. El mero acceso y/o utilización del portal, de todos o parte de sus contenidos y/o servicios significa la plena aceptación de las presentes condiciones generales de uso.
 
                                 </p>
 
