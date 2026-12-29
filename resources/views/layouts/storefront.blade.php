@@ -16,10 +16,10 @@
             'transporte' => 'Transporte y descarga de vallados',
             'instalacion-de-valla' => 'Instalación de vallas de hormigón',
             'pedir-valla' => 'Cómo pedir tu valla prefabricada',
-            'contact' => 'Contacto y presupuestos en Riudoms',
+            'contact' => 'Contacto y presupuestos en Tarragona',
             'component-gard' => 'Accesorios para vallas de hormigón',
             'calculadora-vallados' => 'Calculadora de paneles y pilares',
-            'about-us' => 'Nuestra fábrica en Riudoms',
+            'about-us' => 'Fabricantes de vallas de hormigón en Tarragona',
             'galerie' => 'Galería de vallados de hormigón',
             'decoration-jardin' => 'Decoración de jardín en hormigón',
             'info' => 'Guía de compra, transporte e instalación',
@@ -32,7 +32,7 @@
     <title>{{ $atariTitle }} | Prefabricados Atari</title>
     <meta
         name="description"
-        content="{{ $atariTitle }}. Fabricamos paneles y pilares de hormigón en Riudoms, Tarragona. Solicita presupuesto de material y transporte para tu obra."
+        content="{{ $atariTitle }}. Fabricamos paneles y pilares de hormigón en Tarragona. Suministro en toda España. Solicita presupuesto de material y transporte."
     >
     <link rel="stylesheet" type="text/css" href="{{ url('css/bootstrap.min.css') }}"><!-- BOOTSTRAP STYLE SHEET -->
     <link rel="stylesheet" type="text/css" href="{{ url('css/fontawesome/css/font-awesome.min.css') }}"><!-- FONTAWESOME STYLE SHEET -->
@@ -56,7 +56,7 @@
     <link rel="stylesheet" type="text/css" href="{{ url('plugins/revolution/revolution/css/navigation.css') }}">
     
     <!-- GOOGLE FONTS -->
-    <link href='http://fonts.googleapis.com/css?family=Roboto:400,100,300,300italic,400italic,500,500italic,700,700italic,900italic,900' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,300italic,400italic,500,500italic,700,700italic,900italic,900' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,800italic,800,700italic' rel='stylesheet' type='text/css'>
     <link href="https://fonts.googleapis.com/css?family=Crete+Round:400,400i&amp;subset=latin-ext" rel="stylesheet">
     
@@ -127,7 +127,7 @@
       <p>Calculadora</p>
 </a>
 
-<a href="https://api.whatsapp.com/send?phone=34661015962" class="float" target="_blank">
+<a href="https://api.whatsapp.com/send?phone=34661015962" class="float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
 <i class="fa fa-whatsapp my-float"></i>
 </a>
 </body>
