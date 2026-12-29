@@ -18,7 +18,7 @@
                                     <div class="col-md-12 col-sm-12 p-tb10">
                                         <div class="wt-icon-box-wraper left p-l10">
                                             <div class="icon-content">
-                                                <h5 class="wt-tilte text-uppercase m-b0">Camí dels Catalans, 4 · 43330 Riudoms (Tarragona)</h5><br>
+                                                <h5 class="wt-tilte text-uppercase m-b0">Atención comercial en Tarragona</h5><br>
                                                 <p>Tel : +34 661 015 962
                                                 <br>Email: contact@prefabricadosatari.com
                                                 </p>
@@ -57,7 +57,7 @@
                                                 <i class="fa fa-clock-o" aria-hidden="true"></i>
                                             </div>
                                             <div class="icon-content">
-                                                <h5>Fabricación en Riudoms</h5>
+                                                <h5>Fabricación en Tarragona</h5>
                                                 <p>
                                                 Fabricamos los paneles y pilares de hormigón en nuestra planta de Tarragona.
                                                 </p>
