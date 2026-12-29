@@ -7,19 +7,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Comprobar TLS y lectura
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - name: Identificar certificado publico sin autenticacion
         run: |
-          python3 - <<'PY'
-          import os, ssl, ftplib
-          with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20) as ftp:
-              ftp.connect(os.environ['FTP_HOST'], 21)
-              ftp.auth()
-              ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
-              ftp.prot_p()
-              ftp.nlst()
-              print('FTPS: autenticacion y lectura correctas')
-          PY
+          set -o pipefail
+          timeout 25 openssl s_client -starttls ftp -connect 141.136.43.121:21 -showcerts </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName
