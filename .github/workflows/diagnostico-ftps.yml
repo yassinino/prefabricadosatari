@@ -6,8 +6,65 @@ permissions: {}
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
-      - name: Identificar certificado publico sin autenticacion
+      - name: Verificar servidor TLS y leer solo la navegacion Atari
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
         run: |
-          set -o pipefail
-          timeout 25 openssl s_client -starttls ftp -connect 141.136.43.121:21 -showcerts </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName
+          python3 - <<'PY'
+          import ftplib, ssl, socket, os, hashlib, io
+          ip = '141.136.43.121'
+          candidates = ['server913.hstgr.io']
+          try:
+              candidates.append(socket.gethostbyaddr(ip)[0])
+          except OSError:
+              pass
+          configured = os.environ.get('FTP_HOST','').strip().lower()
+          if configured.endswith('.hstgr.io'):
+              candidates.append(configured)
+          ftp = None
+          for host in dict.fromkeys(candidates):
+              if not host.endswith('.hstgr.io'):
+                  continue
+              try:
+                  addresses = {a[4][0] for a in socket.getaddrinfo(host,21,socket.AF_INET,socket.SOCK_STREAM)}
+                  print('DNS', host, addresses == {ip}, flush=True)
+                  if addresses != {ip}:
+                      continue
+                  candidate = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20)
+                  candidate.connect(host,21)
+                  if candidate.sock.getpeername()[0] != ip:
+                      candidate.close()
+                      continue
+                  candidate.auth()
+                  ftp = candidate
+                  print('TLS_VERIFIED', host, flush=True)
+                  break
+              except (OSError, ftplib.Error) as e:
+                  print('TLS_OR_DNS_FAILED', host, type(e).__name__, flush=True)
+          if ftp is None:
+              raise SystemExit('NO_VERIFIED_HOSTNAME')
+          try:
+              ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
+              ftp.prot_p()
+              print('AUTH_OK', flush=True)
+              for path in ('resources/views/livewire/components/navigation.blade.php','public_html/resources/views/livewire/components/navigation.blade.php'):
+                  data = io.BytesIO()
+                  try:
+                      ftp.retrbinary('RETR '+path, data.write)
+                  except ftplib.error_perm:
+                      continue
+                  blob = data.getvalue()
+                  fingerprint = hashlib.sha1(b'blob '+str(len(blob)).encode()+b'\0'+blob).hexdigest()
+                  print('FILE_FOUND', path, 'MATCH_MAIN', fingerprint == '9cadac4a5508044ecc5b23d5529d52516bce2b11', flush=True)
+                  if fingerprint != '9cadac4a5508044ecc5b23d5529d52516bce2b11':
+                      raise SystemExit('STOP_FILE_DIFFERS')
+                  break
+              else:
+                  raise SystemExit('PROJECT_FILE_NOT_FOUND')
+          finally:
+              ftp.close()
+          PY
