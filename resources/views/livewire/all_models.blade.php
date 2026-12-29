@@ -5,7 +5,8 @@
                             <div class="col-lg-12 col-md-12"> 
 
                                 <div class="p-b40">
-                                    <h1 class="text-center">Vallas / Todo los modelos</h1>
+                                    <h1 class="text-center">Catálogo de vallas prefabricadas de hormigón</h1>
+                                    <p class="text-center">Explora los modelos y acabados para cerramientos de parcelas, jardines y fincas. Suministro de paneles y pilares de hormigón desde Tarragona para toda España. <a href="/contact">Solicita presupuesto</a>.</p>
                                 </div>
                                 
                                 <div class="row product-detail">
