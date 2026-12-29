@@ -6,7 +6,7 @@
             <div class="footer-top overlay-wraper">
                 <div class="overlay-main"></div>
                 <div class="container">
-                    <h2 class="text-center">Prefabricados Atari SL · Riudoms, Tarragona</h2>
+                    <h2 class="text-center">Prefabricados Atari SL · Tarragona</h2>
                     <div class="row">
 
                         <!-- USEFUL LINKS -->
