@@ -17,7 +17,7 @@ jobs:
           python3 - <<'PY'
           import ftplib, ssl, socket, os, hashlib, io
           ip = '141.136.43.121'
-          candidates = ['server913.hstgr.io']
+          candidates = ['srv913.hstgr.io', 'server913.hstgr.io']
           try:
               candidates.append(socket.gethostbyaddr(ip)[0])
           except OSError:
