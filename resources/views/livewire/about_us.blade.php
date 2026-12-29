@@ -3,7 +3,7 @@
                 <div class="container">
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h2 style="font-size: 35px;">Fabricantes de vallas prefabricadas de hormigón en Tarragona</h2>
+                        <h1 style="font-size: 35px;">Fabricantes de vallas prefabricadas de hormigón en Tarragona</h1>
                     </div>
                     <!-- TITLE END -->                	
                     <div class="row p-b40">
@@ -54,7 +54,7 @@
 
                             <div class="col-lg-6 col-md-12">
                                 
-                                <video controls="controls" name="Video Name" style="width: 100%;height: 775px;">
+                                <video controls preload="metadata" aria-label="Vídeo de presentación de Prefabricados Atari" style="width: 100%;height: auto;max-height: 775px;">
                                     <source src="{{ url('/videos/vid_prefabricados.mp4') }}">
                                 </video>
                                                             
