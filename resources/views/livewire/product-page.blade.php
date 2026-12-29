@@ -44,13 +44,13 @@
                     
                     <div class="col-lg-8 col-md-12">
                         <div class="wt-post-title ">
-                            <h3 class="post-title"><a href="javascript:void(0);">{{ $this->product->translateAttribute('name') }}
+                            <h1 class="post-title">{{ $this->product->translateAttribute('name') }}
                             
                             @if($this->product->collections[0]->translateAttribute('name') == 'Cubre pilar')
                             - {{ $this->variant->sku }}
                             @endif
                         
-                        </a></h3>
+                        </h1>
                             <p>
                                 @foreach($this->mycollections as $col)
                                 - {{  $col }}
@@ -202,7 +202,7 @@ Cada fila añade 50 cm de altura al cerramiento. Para una valla de 2 m se utiliz
 
                         
                         <p>
-                            <b>Vallas prefabricadas de hormigón o mármol recompuesto.</b> <br>
+                            <b>Vallas prefabricadas de hormigón.</b> <br>
                                Vallas prefabricadas de hormigón de la marca Prefabricados Atari SL, que destacan por su depurado diseño, de líneas claras y limpias.
                             <br>Paneles con armoniosas formas geométricas o estampados en madera, piedra o ladrillo. 
                             <br>Nuestros paneles se distinguen por su apariencia, textura fina y calidad de producción.
