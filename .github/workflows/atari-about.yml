@@ -1,4 +1,4 @@
-name: Publicar revisión comercial y SEO Atari
+name: Publicar mejoras de contacto y SEO Atari
 on:
   push:
     branches: [main]
@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.event.before == '81024ad5ef252b50aa0acc8322dd7aaffd90540c'
+    if: github.event.before == 'dc0c15d60340c081cd81684348da92ba1c70d701'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -40,10 +40,10 @@ jobs:
               assert result['path'] == path and result['encoding'] == 'base64'
               return base64.b64decode(result['content'])
           import subprocess
-          paths = ["resources/views/layouts/storefront.blade.php","resources/views/livewire/about_us.blade.php","resources/views/livewire/home.blade.php","resources/views/livewire/transporte.blade.php","resources/views/components/footer.blade.php","resources/views/livewire/product-page.blade.php","resources/views/livewire/terminos_condicion.blade.php","resources/views/livewire/condiciones_general.blade.php"]
+          paths = ["resources/views/livewire/contact.blade.php","resources/views/livewire/all_models.blade.php","resources/views/layouts/storefront.blade.php"]
           changes = {}
           for path in paths:
-              old, new = github_file('d10cb981883cc9dd8f9e1b3dc90f9b0e387911ac'), github_file(after)
+              old, new = github_file('dc0c15d60340c081cd81684348da92ba1c70d701'), github_file(after)
               assert old != new and new.strip(), path
               if not path.endswith('.blade.php'):
                   subprocess.run(['php','-l'], input=new, check=True)
@@ -95,7 +95,7 @@ jobs:
                       assert retrieve(path) == new
                       print('VERIFIED',path,flush=True)
                   import time
-                  checks = {'/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona','/':'Fabricación en Tarragona','/transporte':'Entrega desde Tarragona','/products/ms-006':'80 kg','/products/mp113':'70 kg','/contact':'Contacto y presupuestos en Tarragona','/terminos-condiciones':'prefabricadosatari.com','/condiciones-contrato':'prefabricadosatari.com','/all-models':'Catálogo de vallas de hormigón','/vallas/doble-cara':'Catálogo de vallas de hormigón'}
+                  checks = {'/contact':'Pedir presupuesto por WhatsApp','/all-models':'Catálogo de vallas prefabricadas de hormigón','/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona','/':'Fabricación en Tarragona','/products/ms-006':'80 kg','/products/mp113':'70 kg'}
                   for route,expected in checks.items():
                       for attempt in range(3):
                           try:
@@ -110,8 +110,9 @@ jobs:
                                       assert title and 'Tarragona' in title.group() and 'Riudoms' not in title.group(), 'ABOUT_TITLE'
                                   if route.startswith('/products/'):
                                       assert 'mármol recompuesto' not in page, 'PRODUCT_MATERIAL'
-                                  if route == '/terminos-condiciones':
-                                      assert 'todocelosias.es' not in page, 'WRONG_DOMAIN'
+                                  if route == '/contact':
+                                      assert 'form-handler.php' not in page and 'Pedir presupuesto por correo' in page, 'CONTACT_LINKS'
+                                      assert 'mailto:contact@prefabricadosatari.com?subject=' in page and 'phone=34661015962' in page, 'CONTACT_TARGETS'
                               break
                           except (OSError,AssertionError):
                               if attempt == 2: raise
