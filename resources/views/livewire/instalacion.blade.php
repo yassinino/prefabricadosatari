@@ -30,8 +30,8 @@
                                 <h3>Opción 2 </h3>
                                 <h4>Instalación sobre zócalo continuo (cimentación)</h4>
                                 <p>
-                                Las dimensiones más habituales del zócalo son 20 cm de ancho y 70 cm de alto, de los cuales aproximadamente 30 cm se encuentran en la superficie del suelo. El precio incluirá mano de obra y todos los materiales necesarios: hormigón, armaduras, encofrados, etc. A petición del cliente las dimensiones del zócalo pueden variar según necesidades. El cálculo del montaje se ajustará en función de la cantidad de materiales utilizados.
-                                Opcionalmente el zócalo se puede cubrir en la parte superior con el Panel Cobertor (K01) con función protectora y aspecto cuidado. El zócalo se puede revestir posteriormente (enlucido) o revestir (paneles de hormigón).
+                                El sistema estándar no requiere un zócalo continuo. Cuando las condiciones de la obra aconsejen una cimentación continua, su necesidad y dimensiones deben determinarse mediante estudio técnico. El presupuesto de suministro no incluye la ejecución de la cimentación ni la mano de obra de instalación.
+                                Si se prevé un remate o revestimiento del zócalo, consulta su compatibilidad con el sistema y el presupuesto específico de la obra.
 
                                 </p>
 
@@ -62,7 +62,7 @@
                                 </p>
 
                                 <p>
-                                    <b>Importante!</b> <br>
+                                    <b>¡Importante!</b> <br>
                                     Prefabricados Atari suministra el material. El montaje se contrata por separado con instaladores externos.
                                     Consulta la disponibilidad de colaboradores en tu zona.
                                     El montaje no incluye lechada, enlucido, impermeabilización ni pintura de la valla. Estos son opcionales. <br>
