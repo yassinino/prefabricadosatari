@@ -1,4 +1,4 @@
-name: Publicar mejoras de contacto y SEO Atari
+name: Publicar pie comercial y accesibilidad Atari
 on:
   push:
     branches: [main]
@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.event.before == 'dc0c15d60340c081cd81684348da92ba1c70d701'
+    if: github.event.before == '88e12c0359f0dba7f46744526ba462b9705d4a4f'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -40,10 +40,10 @@ jobs:
               assert result['path'] == path and result['encoding'] == 'base64'
               return base64.b64decode(result['content'])
           import subprocess
-          paths = ["resources/views/livewire/contact.blade.php","resources/views/livewire/all_models.blade.php","resources/views/layouts/storefront.blade.php"]
+          paths = ["resources/views/components/footer.blade.php"]
           changes = {}
           for path in paths:
-              old, new = github_file('dc0c15d60340c081cd81684348da92ba1c70d701'), github_file(after)
+              old, new = github_file('6bae5bd74e987e6881c7aef8e635bfe20d557f67'), github_file(after)
               assert old != new and new.strip(), path
               if not path.endswith('.blade.php'):
                   subprocess.run(['php','-l'], input=new, check=True)
@@ -95,7 +95,7 @@ jobs:
                       assert retrieve(path) == new
                       print('VERIFIED',path,flush=True)
                   import time
-                  checks = {'/contact':'Pedir presupuesto por WhatsApp','/all-models':'Catálogo de vallas prefabricadas de hormigón','/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona','/':'Fabricación en Tarragona','/products/ms-006':'80 kg','/products/mp113':'70 kg'}
+                  checks = {'/':'Fabricación en Tarragona','/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona'}
                   for route,expected in checks.items():
                       for attempt in range(3):
                           try:
@@ -103,6 +103,9 @@ jobs:
                               with urllib.request.urlopen(req,timeout=12) as res:
                                   page = res.read().decode('utf8','replace')
                                   assert expected in page,route
+                                  footer = re.search(r'<footer\b.*?</footer>', page, re.S|re.I)
+                                  assert footer and '>Tarragona</a>' in footer.group() and '>Riudoms, Tarragona</a>' not in footer.group(), 'FOOTER_LOCATION'
+                                  assert 'alt="Prefabricados Atari SL"' in footer.group() and 'alt="Descargar catálogo de vallas prefabricadas de hormigón en PDF"' in footer.group(), 'FOOTER_IMAGE_ALT'
                                   if route == '/about-us':
                                       main = re.search(r'<main\b.*?</main>', page, re.S|re.I)
                                       assert main and 'Solicitar presupuesto' in main.group() and 'Riudoms' not in main.group(), 'ABOUT_CONTENT'
