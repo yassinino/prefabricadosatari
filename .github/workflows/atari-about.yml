@@ -1,4 +1,4 @@
-name: Publicar Quiénes somos Atari
+name: Publicar revisión comercial y SEO Atari
 on:
   push:
     branches: [main]
@@ -11,9 +11,9 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.event.before == 'a15032a94a5b7497e4723176ce1ee392a9028460'
+    if: github.event.before == '81024ad5ef252b50aa0acc8322dd7aaffd90540c'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Verificar y publicar las plantillas y rutas revisadas
         env:
@@ -40,7 +40,7 @@ jobs:
               assert result['path'] == path and result['encoding'] == 'base64'
               return base64.b64decode(result['content'])
           import subprocess
-          paths = ["resources/views/livewire/about_us.blade.php"]
+          paths = ["resources/views/layouts/storefront.blade.php","resources/views/livewire/about_us.blade.php","resources/views/livewire/home.blade.php","resources/views/livewire/transporte.blade.php","resources/views/components/footer.blade.php","resources/views/livewire/product-page.blade.php","resources/views/livewire/terminos_condicion.blade.php","resources/views/livewire/condiciones_general.blade.php"]
           changes = {}
           for path in paths:
               old, new = github_file('d10cb981883cc9dd8f9e1b3dc90f9b0e387911ac'), github_file(after)
@@ -58,7 +58,15 @@ jobs:
               ftp.retrbinary('RETR '+name, data.write)
               return data.getvalue()
           try:
-              ftp.connect(ip, 21)
+              import time
+              for attempt in range(3):
+                  try:
+                      ftp.connect(ip, 21)
+                      break
+                  except OSError:
+                      ftp.close()
+                      if attempt == 2: raise
+                      time.sleep(3)
               assert ftp.sock.getpeername()[0] == ip
               ftp.host = host
               ftp.auth()
@@ -87,7 +95,7 @@ jobs:
                       assert retrieve(path) == new
                       print('VERIFIED',path,flush=True)
                   import time
-                  checks = {'/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona'}
+                  checks = {'/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona','/':'Fabricación en Tarragona','/transporte':'Entrega desde Tarragona','/products/ms-006':'80 kg','/products/mp113':'70 kg','/contact':'Contacto y presupuestos en Tarragona','/terminos-condiciones':'prefabricadosatari.com','/condiciones-contrato':'prefabricadosatari.com','/all-models':'Catálogo de vallas de hormigón','/vallas/doble-cara':'Catálogo de vallas de hormigón'}
                   for route,expected in checks.items():
                       for attempt in range(3):
                           try:
@@ -95,7 +103,15 @@ jobs:
                               with urllib.request.urlopen(req,timeout=12) as res:
                                   page = res.read().decode('utf8','replace')
                                   assert expected in page,route
-                                  assert 'Solicitar presupuesto' in page and 'Riudoms, Tarragona' not in page
+                                  if route == '/about-us':
+                                      main = re.search(r'<main\b.*?</main>', page, re.S|re.I)
+                                      assert main and 'Solicitar presupuesto' in main.group() and 'Riudoms' not in main.group(), 'ABOUT_CONTENT'
+                                      title = re.search(r'<title>.*?</title>', page, re.S|re.I)
+                                      assert title and 'Tarragona' in title.group() and 'Riudoms' not in title.group(), 'ABOUT_TITLE'
+                                  if route.startswith('/products/'):
+                                      assert 'mármol recompuesto' not in page, 'PRODUCT_MATERIAL'
+                                  if route == '/terminos-condiciones':
+                                      assert 'todocelosias.es' not in page, 'WRONG_DOMAIN'
                               break
                           except (OSError,AssertionError):
                               if attempt == 2: raise
