@@ -3,7 +3,7 @@
                 <div class="container">
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h2 style="font-size: 35px;">Sobre Nosotros</h2>
+                        <h2 style="font-size: 35px;">Fabricantes de vallas prefabricadas de hormigón en Tarragona</h2>
                     </div>
                     <!-- TITLE END -->                	
                     <div class="row p-b40">
@@ -66,20 +66,21 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <p style="font-size:24px; font-weight:bold;line-height: 40px;">
-                                Somos exigentes con la apariencia y calidad de nuestros productos. Trabajamos con pasión y responsabilidad, esforzándonos por ofrecerle un buen producto digno de su confianza.
+                                Fabricamos paneles y pilares de hormigón para cerramientos de parcelas, jardines, fincas y viviendas. Suministramos nuestros sistemas de vallado modular en toda España.
                                 
                                 </p>
 
                                 <p>
-                                Showroom: <br>
-                                    Riudoms, Tarragona <br>
-                                    Telefon / WhatsApp: (+34) 661 015 962
+                                Atención comercial: <br>
+                                    Tarragona <br>
+                                    Teléfono / WhatsApp: (+34) 661 015 962
                                 </p>
                             </div>
                             <div class="col-md-6">
-                                <p>Prefabricados Atari sl es una empresa con la actividad de producir vallas prefabricadas de hormigón, revestimientos y decoración de jardin, puertas y vallas metálicas.</p>
-                                <p>La tecnología e innovación invertida a lo largo de los años en el proceso de fabricación y diseño de los paneles dan como resultado elementos prefabricados de vallado de la mejor calidad, con una estética especial y moderna acorde a las exigencias de nuestros clientes.</p>
-                                <p>Todo esto convierte a Prefabricados Atari SL en un proveedor premium en el mercado de vallas prefabricadas de hormigón.</p>
+                                <p>Prefabricados Atari SL es fabricante de vallas prefabricadas de hormigón. Nuestro sistema modular permite configurar cerramientos con diferentes modelos, acabados y alturas.</p>
+                                <p>Ofrecemos asesoramiento para elegir los paneles y pilares adecuados y calcular las cantidades necesarias según la longitud y altura del vallado.</p>
+                                <p>Solicite un presupuesto de su vallado de hormigón con el suministro y el transporte desglosados.</p>
+                                <p><a href="{{ route('contact.view') }}" class="btn btn-primary">Solicitar presupuesto</a></p>
                             </div>
 
                         </div>
