@@ -1,65 +1,10 @@
-name: Deploy homepage to Hostinger
+name: Publicación SSH antigua (retirada)
 on:
-  push:
-    branches: [main]
-    paths:
-      - resources/views/livewire/home.blade.php
-      - .github/workflows/atari-deploy.yml
-concurrency:
-  group: atari-production
-  cancel-in-progress: false
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  check:
+  notice:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Deploy reviewed homepage changes
-        env:
-          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
-          SSH_PASSPHRASE: ${{ secrets.HOSTINGER_SSH_PASSPHRASE }}
-        run: |
-          set -euo pipefail
-          umask 077
-          d=$(mktemp -d)
-          trap 'rm -rf "$d"' EXIT
-          printf '%s\n' "$SSH_KEY" > "$d/key"
-          test -n "$SSH_PASSPHRASE"
-          printf '%s\n' '#!/bin/sh' 'printf "%s\\n" "$SSH_PASSPHRASE"' > "$d/askpass"
-          chmod 700 "$d/askpass"
-          eval "$(ssh-agent -s)" >/dev/null
-          trap 'ssh-agent -k >/dev/null; rm -rf "$d"' EXIT
-          SSH_ASKPASS="$d/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY=:0 ssh-add "$d/key" </dev/null
-          unset SSH_PASSPHRASE SSH_KEY
-          ssh-add -L > "$d/key.pub"
-          keyfp=$(ssh-keygen -lf "$d/key.pub" -E sha256 | awk '{print $2}')
-          if [ "$keyfp" != 'SHA256:yi1XGHZ1TX4LDKG8/5QXHetA7piwEJPXZwlou/PCYBE' ]; then
-            echo 'DEPLOY_KEY_MISMATCH'
-            exit 1
-          fi
-          echo 'DEPLOY_KEY_MATCH'
-          ssh-keyscan -T 10 -p 65002 -t ed25519 141.136.43.121 > "$d/known_hosts" 2>/dev/null
-          fp=$(ssh-keygen -lf "$d/known_hosts" -E sha256 | awk '{print $2}' | sort -u)
-          test "$fp" = 'SHA256:+TlhvRBJqtj1jSZBAaA6hw/Ub3F+Pmi6oOyNCy66mDQ'
-          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
-          ssh -i "$d/key.pub" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$d/known_hosts" -o ConnectTimeout=15 -p 65002 u700397088@141.136.43.121 "bash -s -- $GITHUB_SHA" <<'REMOTE'
-          set -euo pipefail
-          cd "$HOME/domains/prefabricadosatari.com/public_html"
-          test -f artisan
-          test "$(git branch --show-current)" = main
-          test -z "$(git status --porcelain --untracked-files=no)"
-          git fetch origin main
-          test "$(git rev-parse origin/main)" = "$1"
-          git merge-base --is-ancestor HEAD "$1"
-          git diff --name-only HEAD "$1" | while IFS= read -r path; do
-            case "$path" in
-              resources/views/livewire/home.blade.php|.github/workflows/atari-deploy.yml) ;;
-              *) echo "Unexpected changed path; deployment stopped"; exit 1 ;;
-            esac
-          done
-          git merge --ff-only "$1"
-          php artisan optimize:clear
-          php artisan optimize
-          echo DEPLOY_OK
-          REMOTE
+      - run: echo "La publicación de Prefabricados Atari se realiza mediante FTPS restringido al sitio. No se conecta por SSH."
