@@ -12,13 +12,13 @@
 
                                 <div class="p-4 bg-gray radius-md">
                                     <button class="m-b5 button-home site-button  m-r15" type="button">
-                                        <span class="site-button-inr "><i class="fa fa-map-marker"></i> Te esperamos en el Showroom</span>
+                                        <span class="site-button-inr "><i class="fa fa-map-marker"></i> Visita nuestra exposición</span>
                                     </button>
 
                                     <div class="col-md-12 col-sm-12 p-tb10">
                                         <div class="wt-icon-box-wraper left p-l10">
                                             <div class="icon-content">
-                                                <h5 class="wt-tilte text-uppercase m-b0">Nuestra dirección:</h5> <br>
+                                                <h5 class="wt-tilte text-uppercase m-b0">Camí dels Catalans, 4 · 43330 Riudoms (Tarragona)</h5><br>
                                                 <p>Tel : +34 661 015 962
                                                 <br>Email: contact@prefabricadosatari.com
                                                 </p>
@@ -36,7 +36,7 @@
                         <div class="p-4 bg-gray radius-md">
 
                                 <div class="text-left">
-                                    <h4 class="text-uppercase">VALLAS DE HORMIGÓN PREFABRICADA. DURADERO, SIN MANTENIMIENTO.                                    </h4>
+                                    <h4 class="text-uppercase">Vallas prefabricadas de hormigón                                    </h4>
                                 </div>
                                 <div class="about-types row">
                                     <div class="col-md-6 col-sm-6 p-tb20">
@@ -45,9 +45,9 @@
                                                 <i class="fa fa-check" aria-hidden="true"></i>
                                             </div>
                                             <div class="icon-content">
-                                                <h5 class="wt-tilte text-uppercase m-b0">MODERNO.</h5>
+                                                <h5>Diseño modular</h5>
                                                 <p>
-                                                Los paneles de Prefabricados Atari SL se caracterizan por el cuidado de los detalles, bien perfilados, con una línea estética sencilla, moderna, resistente al paso del tiempo.</p>
+                                                Elige el acabado de los paneles y combina las piezas para adaptar el vallado a tu parcela.</p>
                                             </div>
                                         </div>
                                     </div>
@@ -57,9 +57,9 @@
                                                 <i class="fa fa-clock-o" aria-hidden="true"></i>
                                             </div>
                                             <div class="icon-content">
-                                                <h5 class="wt-tilte text-uppercase m-b0">DURABLE.</h5>
+                                                <h5>Fabricación en Riudoms</h5>
                                                 <p>
-                                                Los elementos prefabricados siguen un riguroso proceso de producción. El resultado es una valla extremadamente resistente y con un excelente comportamiento en condiciones duras.
+                                                Fabricamos los paneles y pilares de hormigón en nuestra planta de Tarragona.
                                                 </p>
                                             </div>
                                         </div>
@@ -70,8 +70,8 @@
                                                 <i class="fa fa-calendar" aria-hidden="true"></i>
                                             </div>
                                             <div class="icon-content">
-                                                <h5 class="wt-tilte text-uppercase m-b0 ">CERO COSTE MANTENIMENTO</h5>
-                                                <p>A diferencia de otras soluciones de vallado, la valla de hormigón prefabricado tiene una vida útil de más de 50 años sin costes de mantenimiento.</p>
+                                                <h5>Mantenimiento sencillo</h5>
+                                                <p>El hormigón no necesita pintura periódica. Consulta los cuidados recomendados para cada acabado.</p>
                                             </div>
                                         </div>
                                     </div>
@@ -81,8 +81,8 @@
                                                 <i class="fa fa-line-chart" aria-hidden="true"></i>
                                             </div>
                                             <div class="icon-content">
-                                                <h5 class="wt-tilte text-uppercase m-b0">GARANTÍA DE 15 AÑOS</h5>
-                                                <p>Todos los elementos prefabricados de hormigón se entregan con un certificado de conformidad y garantía.</p>
+                                                <h5>Documentación y garantía</h5>
+                                                <p><a href="/contact">Solicita la ficha técnica y las condiciones de garantía de tu modelo.</a></p>
                                             </div>
                                         </div>
                                     </div>
@@ -102,7 +102,7 @@
                 
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h1 class="black">Tenemos Más de 300 diseños de vallas únicos.</h1>
+                        <h1 class="black">Vallas prefabricadas de hormigón en Tarragona</h1>
                         <p>
                         La tecnología e innovación invertidas a lo largo de los años en el proceso de fabricación y el diseño de los paneles dan como resultado elementos de vallado de hormigón de la mejor calidad, con una estética especial.
                         </p>
@@ -117,7 +117,7 @@
                                 <div class="home-four" style="background-image: url({{ url('images/linea_moderna.jpeg') }});">
                                     <div class="home-info">
                                          <div class="p-a20 p-t50">
-                                            <h4 class="wt-team-title">Línea Moderna</h4>
+                                            <h4 class="wt-team-title">Modern Line</h4>
                                             <p>Personalidad en formas geométricas.</p>
                                             <a href="/vallas/modern-line" class="m-b5 site-button panel-button  m-r15">
                                                 <span class="site-button-inr ">Ver Paneles</span>
@@ -132,7 +132,7 @@
                                     <div class="home-info">
 
                                          <div class="p-a20 p-t50">
-                                            <h4 class="wt-team-title">Línea sencilla</h4>
+                                            <h4 class="wt-team-title">Simple Line</h4>
                                             <p>
                                             "Menos es más" en moldes especiales.
                                             </p>
@@ -148,7 +148,7 @@
                                 <div class="home-four" style="background-image: url({{ url('images/linea_aero.jpeg') }});">
                                     <div class="home-info">
                                          <div class="p-a20 p-t50">
-                                            <h4 class="wt-team-title">Aero línea</h4>
+                                            <h4 class="wt-team-title">Aero Line</h4>
                                             <p>
                                             Vallas con un aspecto ultramoderno.
                                             </p>
@@ -164,7 +164,7 @@
                                 <div class="home-four" style="background-image: url({{ url('images/linea_nat.jpeg') }});">
                                     <div class="home-info">
                                          <div class="p-a20 p-t50">
-                                            <h4 class="wt-team-title">Línea Naturaleza</h4>
+                                            <h4 class="wt-team-title">Nature Line</h4>
                                             <p>Inspírate en la naturaleza.</p>
                                             <a href="/vallas/nature-line" class="m-b5 site-button panel-button  m-r15">
                                                 <span class="site-button-inr ">Ver Paneles</span>
@@ -184,17 +184,17 @@
             <div class="section-full p-t80">
                 <div class="container">
                     <div class="row">
-                        <div class="col-lg-7 col-md-8 m-b30">
-                            <div class="wt-media">
-                                <img src="https://www.konkretline.ro/wp-content/uploads/2024/02/Stalpi-Gard-jpg.webp" alt="" class="img-responsive">
-                            </div>
-                        </div>
-                        <div class="col-lg-5 col-md-12 m-b30">
+                        
+                            
+                                
+                            
+                        
+                        <div class="col-md-12 m-b30">
                             <div class="section-head text-left">
-                                <h2>Pilares  para valla de hormigon</h2>
-                                <p>Prefabricados Atari SL cuenta con mas de 5 modelos de pilares universales e industriales que cubren todo tipo de ramales de valla: postes de línea, esquineros, ramales y terminales.</p>
-                                <a href="/component-gard" class="m-b5 site-button panel-button  m-r15" type="button">
-                                    <span class="site-button-inr ">Ver modelos de publicaciones</span>
+                                <h2>Pilares para vallas de hormigón</h2>
+                                <p>Elige pilares de línea para tramos rectos, esquineros para los cambios de dirección y terminales para los extremos del vallado.</p>
+                                <a href="/pilares" class="m-b5 site-button panel-button  m-r15" type="button">
+                                    <span class="site-button-inr ">Ver modelos de pilares</span>
                                 </a>
                             </div>
 

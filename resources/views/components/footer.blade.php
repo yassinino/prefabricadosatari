@@ -6,7 +6,7 @@
             <div class="footer-top overlay-wraper">
                 <div class="overlay-main"></div>
                 <div class="container">
-                    <h1 class="text-center" style="padding-bottom:20px;">Fábrica de vallas prefabricadas de hormigón de primera calidad.</h1>
+                    <h2 class="text-center">Prefabricados Atari SL · Riudoms, Tarragona</h2>
                     <div class="row">
 
                         <!-- USEFUL LINKS -->
@@ -40,12 +40,12 @@
                             <div class="widget widget_services">
                                 <h4 class="widget-title">VALLA PREFABRICADA</h4>
                                 <ul>
-                                    <li><a href="/vallas/modern-line">Paneles de línea Moderna</a></li>
-                                    <li><a href="/vallas/simple-line">Paneles de línea Simple </a></li>
-                                    <li><a href="/vallas/aero-line">Paneles de Línea Aero</a></li>
-                                    <li><a href="/vallas/nature-line">Paneles de Línea Naturales</a></li>
-                                    <li><a href="/component-gard">Postes para la valla</a></li>
-                                    <li><a href="#">Accesorios y Componentes</a></li>
+                                    <li><a href="/vallas/modern-line">Paneles Modern Line</a></li>
+                                    <li><a href="/vallas/simple-line">Paneles Simple Line</a></li>
+                                    <li><a href="/vallas/aero-line">Paneles Aero Line</a></li>
+                                    <li><a href="/vallas/nature-line">Paneles Nature Line</a></li>
+                                    <li><a href="/pilares">Pilares de hormigón</a></li>
+                                    <li><a href="/component-gard">Accesorios y componentes</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -69,7 +69,7 @@
                         <div class="col-lg-3 col-md-6">
                             <div class="widget widget_newsletter">
                                 <h4 class="widget-title">NUESTRA OFERTA</h4>
-                                <p>Descarga libros con todos nuestros productos y servicios en formato PDF</p>
+                                <p>Descarga el catálogo de productos en PDF.</p>
                                 <a href="/catalog/catalog_prefabricados_atari.pdf" target="_blank"><img src="/images/catalog_preview.png" alt="" style="width: 250px;"></a>
 
                             </div>
@@ -86,12 +86,12 @@
                 <div class="container p-t30">
                     <div class="row">
                         <div class="wt-footer-bot-left">
-                            <span class="copyrights-text">© {{ now()->year }} Prefabricadosatari. All Rights Reserved.</span>
+                            <span class="copyrights-text">© {{ now()->year }} Prefabricadosatari. Todos los derechos reservados.</span>
                         </div>
                         <div class="wt-footer-bot-right">
                             <ul class="copyrights-nav pull-right"> 
-                                <li><a href="javascript:void(0);">Aviso Legal</a></li>
-                                <li><a href="javascript:void(0);">Política de Privacidad</a></li>
+                                <li><a href="/aviso-legal">Aviso legal</a></li>
+                                <li><a href="/politica-de-privacidad">Política de privacidad</a></li>
                             </ul>
                         </div>
                     </div>

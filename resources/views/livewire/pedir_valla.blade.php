@@ -9,10 +9,10 @@
 
                         <div class="row mb-5">
                             <div class="col-md-7">
-                                <h3>1- Elige el modelo de valla </h3>
+                                <h3>1. Elige el diseño</h3>
                                 <p>
-                                Visita nuestra tienda online y elige tu modelo de valla favorito entre las 4 líneas de diseño: Modern Line , Simple Line, Aero Line o Nature Line. <br>
-                                Contamos con más de 300 diseños de paneles únicos que tienen diferentes tamaños y dimensiones. Algunos con paneles de una sola cara y dobles que dan como resultado una valla de doble cara. Esto se prefiere para el lado de la calle de la cerramiento  entre vecinos que contribuyen igualmente al precio de la cerramiento.
+                                Consulta el <a href="/all-models">catálogo de vallas</a> y elige entre Modern Line, Simple Line, Aero Line y Nature Line.
+                                Fabricamos paneles de hormigón con acabado decorativo en una cara.
 
                                 </p>
 
@@ -33,11 +33,11 @@
                             </div>
 
                             <div class="col-md-7">
-                                <h3>2- Configurar la valla </h3>
+                                <h3>2. Indica las medidas</h3>
                                 <p>
-                                Se puede configurar cada modelo de valla prefabricada. Sus opciones son el material del que está hecho (hormigón estándar o premium – mármol reconstituido), la altura de la cerramiento (dependiendo del número de paneles utilizados para cada segmento de valla) y su longitud. <br>
-                                El precio de la valla varía según tus opciones y aparecerá instantáneamente después de cada opción elegida. 
-                                <br>El precio incluye IVA y no incluye los accesorios (alero o cumbrera para zócalo). La instalación de la valla puede realizarse sobre zócalo continuo o sobre cimientos individuales. El montaje y el envío no están incluidos en el precio mostrado.
+                                Dinos cuánto mide cada tramo y dónde hay esquinas, puertas o cambios de nivel.
+                                Las alturas estándar son 0,50 m, 1 m, 1,50 m y 2 m.
+                                <br>Indica también el color, la localidad y el código postal de la obra.
 
                                 </p>
 
@@ -51,12 +51,12 @@
 
 
                             <div class="col-md-7">
-                                <h3>3- Realizar el pedido </h3>
+                                <h3>3. Solicita presupuesto</h3>
                                 <p>
-                                Asegúrate de completar los detalles de la ubicación donde se colocará la valla, la longitud correcta y no olvides las puertas metálicas si quieres una cerramiento llave en mano. <br>
-                                Su pedido será tomado inmediatamente por un asesor de ventas.<br>
-                                Lo llamaremos o le enviaremos un correo electrónico para asegurarnos de que haya instalado su valla correctamente, determinaremos cuántos lados tiene y fabricaremos los componentes necesarios. Puede realizar el pedido directamente desde la tienda online o mediante el formulario de pedido.
-                                Luego le enviaremos una cotización final que incluye el costes de los componentes de la valla, el envío, el tiempo de entrega.
+                                Usa la <a href="/calculadora-vallados">calculadora de vallados</a> o <a href="/contact">contacta con nosotros</a>.
+                                Revisaremos las cantidades de paneles y pilares para cada tramo.
+                                El transporte se presupuesta por separado según el destino, el peso del pedido y las condiciones de descarga.
+                                El suministro no incluye montaje. Podemos facilitarte el contacto de instaladores externos según la zona.
 
                                 </p>
 
@@ -76,12 +76,12 @@
                             </div>
 
                             <div class="col-md-7">
-                                <h3>4- Pago y entrega </h3>
+                                <h3>4. Confirma el pedido</h3>
                                 <p>
-                                Si todo está bien, recibirás la factura final. <br>
-                                Se paga un anticipo del 40% del precio de la valla y su pedido entra en producción en nuestra fábrica. <br>
-                                Una vez que los componentes de la valla estén listos para su envío, le llamaremos para comunicarle la fecha y hora de entrega. ¡Nuestra vallas viene con un Certificado de Conformidad y un Certificado de Garantía de 15 años! Si ha optado por uno de nuestros equipos de instalación, se les notificará para que asistan a la instalación. <br>
-                                ¡Gracias por tu confianza!
+                                El presupuesto tiene una validez de 15 días.
+                                Para iniciar la fabricación se abona el 50 % al confirmar el pedido y el 50 % restante antes de la entrega.
+                                El plazo habitual de fabricación es de 21 días laborables desde la confirmación y el anticipo.
+                                Acordaremos contigo la fecha de recogida o entrega.
 
                                 </p>
 

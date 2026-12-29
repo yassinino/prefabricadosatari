@@ -3,7 +3,7 @@
                 <div class="container">
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h2 style="font-size: 35px;">Valla de transporte</h2>
+                        <h2>Transporte de vallas prefabricadas</h2>
                     </div>
 
 
@@ -15,9 +15,9 @@
                             </div>
 
                             <div class="col-md-6" style="margin-top: 130px;">
-                                <h3>Transporte de sus mercancías: seguridad, flexibilidad y eficiencia</h3>
+                                <h3>Entrega desde nuestra fábrica de Riudoms</h3>
                                 <p>
-                                    En Prefabricados Atari SL, estamos comprometidos a entregar sus productos en óptimas condiciones, a tiempo y con total seguridad. El envío de nuestros productos se calcula en base a varios factores, entre ellos la distancia al destino, el peso total del pedido y las opciones de descarga que selecciones.
+                                    Puedes recoger el material en fábrica o solicitar la entrega en obra.
 
                                 </p>
                                 <p>
@@ -31,15 +31,13 @@
                         <div class="row m-t30">
 
                             <div class="col-md-6">
-                               <h1>Los gastos de transporte</h1>
-                                <p>Los gastos de envío varían según la distancia recorrida y el peso de los productos solicitados, para garantizar una oferta justa y personalizada. Se beneficia del envío gratuito para pedidos superiores a 10000 Euros, dentro de un radio de 60 kilómetros desde nuestra fábrica.
-                                </p>
+                               <h2>Los gastos de transporte</h2>
+                                <p>El transporte se presupuesta por separado según el destino, el peso del pedido y las condiciones de descarga. Indícanos el código postal y las características del acceso para calcular el importe.</p>
                             </div>
 
                             <div class="col-md-6">
-                                <h1>Opciones de descarga</h1>
-                                <p>La descarga de la mercancía del camión normalmente es responsabilidad del destinatario. Si necesita un camión equipado con grúa para la descarga, podemos facilitarle esta opción, pero los costes asociados al alquiler y uso de la grúa correrán por su cuenta.
-                                </p>
+                                <h2>Opciones de descarga</h2>
+                                <p>Si necesitas un camión grúa, solicítalo al pedir presupuesto. La descarga solo está incluida cuando figura expresamente en la oferta aceptada.</p>
 
                             </div>
 
@@ -48,13 +46,13 @@
                         <div class="row m-t30">
 
                             <div class="col-md-6">
-                            <h1>Soluciones personalizadas</h1>
+                            <h2>Soluciones personalizadas</h2>
                                 <p>Para distancias más largas o requisitos especiales, como entregas urgentes o rutas complejas, le ofrecemos soluciones de transporte personalizadas. Nos adaptamos a tus necesidades para encontrar la mejor opción de entrega, garantizando una entrega eficiente y sin preocupaciones.
                                 </p>
                             </div>
 
                             <div class="col-md-6">
-                                <h1>Cómo funciona</h1>
+                                <h2>Cómo funciona</h2>
                                 <p>
                                     <ul>
                                         <li>Elige el modelo que más te guste: Explora nuestra variada gama de vallas de hormigón y selecciona el modelo que mejor se adapta a tus necesidades.</li>
@@ -71,7 +69,7 @@
                         <div class="row m-t30">
 
                             <div class="col-md-12">
-                            <h1>Entrega en palets</h1>
+                            <h2>Entrega en palés</h2>
                                 <p>Todos nuestros productos se embalan cuidadosamente sobre palés, garantizando así una manipulación fácil y segura durante el transporte. Por cada palet se cobra una garantía reembolsable de 27 Euros, que será devuelta una vez que los palets se devuelvan en buen estado.</p>
 
                                 <p>

@@ -105,31 +105,35 @@
 
 
                         @if($this->product->collections[0]->translateAttribute('name') == 'Pilares')
+                        <p><strong>Pilar de hormigón {{ $this->product->translateAttribute('name') }}</strong></p>
+<p>El pilar estándar mide 13 × 13 cm de sección y 2,70 m de largo. Su peso aproximado es de 80 kg. Confirma la longitud, el peso y el refuerzo de esta referencia antes de organizar el transporte.</p>
+<p><a href="/contact">Consultar la ficha de este pilar</a></p>
+@elseif(in_array('Doble cara', $this->mycollections))
+<p>Este modelo no está disponible. <a href="/all-models">Ver el catálogo actual</a></p>
                         
-                        <p style="margin-bottom : 0px!important;">
-                        <b>Moderno, duradero y sin mantenimiento.</b> <br>
-                            * Peso 98 Kg <br>
-                            * Dimensiones 2850 x 130 x 130 mm <br>
-                            Ejemplar​ : <br>
-                            * Aspecto especial ● Reforzado ● Junta simple ● Una cara <br>
+                        
+                            
+                            
+                            
+                            
 
-                            * Descripción {!! $this->product->translateAttribute('description') !!}
+                            
 
-                        </p>
+                        
 
-                        @elseif(in_array('Doble cara', $this->mycollections))
+                        
 
 
-                        <p style="margin-bottom : 0px!important;">
-                        <b>Moderno, duradero y sin mantenimiento.</b> <br>
-                            * Peso 50 Kg <br>
-                            * Dimensiones 200 × 30 × 4 cm <br>
-                            Ejemplar​ : <br>
-                            * Aspecto especial ● Reforzado ● Junta simple ● @if(isset($this->dimension))  {{  $this->dimension->translate('name') }} <br> @endif
+                        
+                        
+                            
+                            
+                            
+                            
 
-                            * Descripción {!! $this->product->translateAttribute('description') !!}
+                            
 
-                        </p>
+                        
 
                       
                         @elseif(in_array(8, $this->product->collections->pluck('id')->toArray()))
@@ -141,7 +145,7 @@
                             Ejemplar​ : <br>
                             * Aspecto especial ● Reforzado ● Junta simple ● Una cara <br>
 
-                            * Descripción {!! $this->product->translateAttribute('description') !!}
+                            Panel de medida especial. Consulta la compatibilidad con los pilares de tu vallado.
 
                         </p>
 
@@ -180,13 +184,16 @@
                         @else
 
                         <p style="margin-bottom : 0px!important;">
-                        <b>Moderno, duradero y sin mantenimiento.</b> <br>
-                            * Peso 70 Kg <br>
-                            * Dimensiones 200 × 50 × 4 cm <br>
-                            Ejemplar​ : <br>
-                            * Aspecto especial ● Reforzado ● Junta simple ● Una cara <br>
+                        <strong>Panel de hormigón {{ $this->product->translateAttribute('name') }} · {{ $this->product->collections[0]->translateAttribute('name') }}</strong><br>
+Medidas estándar de 200 × 50 × 4 cm y peso aproximado de 70 kg por panel. Acabado decorativo en una cara.<br>
+Cada fila añade 50 cm de altura al cerramiento. Para una valla de 2 m se utilizan cuatro paneles por tramo.
+<a href="/calculadora-vallados">Calcular el material para mi parcela</a>
+                            
+                            
+                            
+                            
 
-                            * Descripción {!! $this->product->translateAttribute('description') !!}
+                            
 
                         </p>
 

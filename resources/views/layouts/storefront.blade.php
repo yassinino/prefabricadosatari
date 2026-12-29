@@ -7,10 +7,32 @@
         name="viewport"
         content="width=device-width, initial-scale=1"
     >
-    <title>Prefabricadosatari</title>
+    @php
+        $atariTitles = [
+            '/' => 'Vallas prefabricadas de hormigón en Tarragona',
+            'all-models' => 'Catálogo de vallas de hormigón',
+            'pilares' => 'Pilares de hormigón para vallados',
+            'puertas' => 'Puertas metálicas para vehículos y peatones',
+            'transporte' => 'Transporte y descarga de vallados',
+            'instalacion-de-valla' => 'Instalación de vallas de hormigón',
+            'pedir-valla' => 'Cómo pedir tu valla prefabricada',
+            'contact' => 'Contacto y presupuestos en Riudoms',
+            'component-gard' => 'Accesorios para vallas de hormigón',
+            'calculadora-vallados' => 'Calculadora de paneles y pilares',
+            'about-us' => 'Nuestra fábrica en Riudoms',
+            'galerie' => 'Galería de vallados de hormigón',
+            'decoration-jardin' => 'Decoración de jardín en hormigón',
+            'info' => 'Guía de compra, transporte e instalación',
+            'vallas/paneles-medida-especial' => 'Paneles de hormigón de medidas especiales',
+        ];
+        $atariPath = request()->path();
+        $atariLabel = str_replace('-', ' ', request()->segment(2) ?? $atariPath);
+        $atariTitle = $atariTitles[$atariPath] ?? (request()->is('products/*') ? strtoupper($atariLabel) . ' · Ficha de producto' : (request()->is('vallas/*') ? 'Vallas ' : '') . ucwords($atariLabel));
+    @endphp
+    <title>{{ $atariTitle }} | Prefabricados Atari</title>
     <meta
         name="description"
-        content="Prefabricados Atari sl es una empresa con la actividad de producir vallas prefabricadas de hormigón, revestimientos y decoración de jardin, puertas y vallas metálicas."
+        content="{{ $atariTitle }}. Fabricamos paneles y pilares de hormigón en Riudoms, Tarragona. Solicita presupuesto de material y transporte para tu obra."
     >
     <link rel="stylesheet" type="text/css" href="{{ url('css/bootstrap.min.css') }}"><!-- BOOTSTRAP STYLE SHEET -->
     <link rel="stylesheet" type="text/css" href="{{ url('css/fontawesome/css/font-awesome.min.css') }}"><!-- FONTAWESOME STYLE SHEET -->

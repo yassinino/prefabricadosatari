@@ -86,6 +86,7 @@ Route::get('instalacion-de-valla', InstalacionVallaPage::class)->name('instalaci
 
 Route::get('pedir-valla', PedirVallaPage::class)->name('pedir.view');
 
+Route::permanentRedirect('/vallas/doble-cara', '/all-models');
 Route::get('vallas/{slug}', VallasPage::class)->name('vallas.view');
 
 Route::get('all-models', AllModelsPage::class)->name('all_models.view');

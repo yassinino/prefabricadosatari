@@ -3,17 +3,17 @@
                 <div class="container">
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h2 style="font-size: 35px;">INSTALACIÓN DE VALLA DE HORMIGÓN PREFABRICADA</h2>
+                        <h2>Instalación de vallas prefabricadas de hormigón</h2>
                     </div>
 
 
                         <div class="row">
                             <div class="col-md-12">
                                 <h3>Opción 1 </h3>
-                                <h4>Instalacion sobre pilares individuales.</h4>
+                                <h4>Cimentación individual de cada pilar</h4>
                                 <p>
-                                La instalación más común y la más sencilla de realizar es la instalación sobre zapata de hormigón . Tienen un tamaño de 40×40 cm con 80 cm de profundidad. El zocalo podrán sobrepasar el nivel del suelo, respetando el nivel de posteriores adiciones con tierra necesarias para nivelar el terreno, o, en el caso de terrenos situados en la montaña, para permitir el paso del agua resultante de las lluvias.
-                                La zapata de hormigón se pueden colar bajo el nivel del suelo sobre el cual se colocará la primera fila de paneles parcialmente enterrados (aproximadamente 10 cm).
+                                Como referencia para el sistema estándar, se prevé una zapata individual de 40 × 40 cm y 70 cm de profundidad por pilar.
+                                Estas medidas son orientativas. Antes de ejecutar la obra, un técnico debe comprobar la cimentación según el terreno, la altura del vallado y la exposición al viento.
 
                                 </p>
                                 
@@ -63,8 +63,8 @@
 
                                 <p>
                                     <b>Importante!</b> <br>
-                                    Los instaladores son colaboradores. Podrás negociar directamente con ellos el precio de la instalación y otras operaciones.
-                                    <i>Cuando compre la valla, le proporcionaremos una lista de los equipos de instalación colaboradores en su área.</i> <br>
+                                    Prefabricados Atari suministra el material. El montaje se contrata por separado con instaladores externos.
+                                    Consulta la disponibilidad de colaboradores en tu zona.
                                     El montaje no incluye lechada, enlucido, impermeabilización ni pintura de la valla. Estos son opcionales. <br>
                                     En el caso de situaciones especiales (terrenos no consolidados, grandes desniveles, exposición a fuertes vientos, etc.), recomendamos instalar la valla únicamente según proyecto técnico aprobado y autorizado.
 

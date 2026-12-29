@@ -37,7 +37,9 @@ class ProductPage extends Component
                 'element.variants.values.option',
             ]
         );
-
+if (in_array('Doble cara', $this->mycollections, true)) {
+            return redirect('/all-models', 301);
+        }
         $this->selectedOptionValues = $this->productOptions->mapWithKeys(function ($data) {
             return [$data['option']->id => $data['values']->first()->id];
         })->toArray();
