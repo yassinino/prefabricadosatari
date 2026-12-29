@@ -14,12 +14,12 @@
                             <div class="widget widget_services">
                                 <div class="logo-footer">
                                     <a href="{{ url('/') }}">
-                                        <img src="{{ url('images/logo_white.png') }}" width="171" height="49" alt="" >
+                                        <img src="{{ url('images/logo_white.png') }}" width="171" height="49" alt="Prefabricados Atari SL" >
                                     </a>
                                 </div>
                                 <ul>
                                     <li>
-                                    <a href="https://www.google.com/maps/place/Granja+Font/@41.1320348,1.0400413,18.52z/data=!4m6!3m5!1s0x12a14feb3eaaaaab:0xca4556e76157159b!8m2!3d41.1319952!4d1.040361!16s%2Fg%2F11txv20n9t?entry=ttu&g_ep=EgoyMDI0MTAwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Riudoms, Tarragona</a>
+                                    <a href="https://www.google.com/maps/place/Granja+Font/@41.1320348,1.0400413,18.52z/data=!4m6!3m5!1s0x12a14feb3eaaaaab:0xca4556e76157159b!8m2!3d41.1319952!4d1.040361!16s%2Fg%2F11txv20n9t?entry=ttu&g_ep=EgoyMDI0MTAwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank">Tarragona</a>
                                     </li>
                                     <li><a href="mailto:contact@prefabricadosatari.com" target="_blank">contact@prefabricadosatari.com</a></li>
                                     <li><a href="https://api.whatsapp.com/send?phone=34661015962" target="_blank">(+34) 661 015 962</a></li>
@@ -70,7 +70,7 @@
                             <div class="widget widget_newsletter">
                                 <h4 class="widget-title">NUESTRA OFERTA</h4>
                                 <p>Descarga el catálogo de productos en PDF.</p>
-                                <a href="/catalog/catalog_prefabricados_atari.pdf" target="_blank"><img src="/images/catalog_preview.png" alt="" style="width: 250px;"></a>
+                                <a href="/catalog/catalog_prefabricados_atari.pdf" target="_blank"><img src="/images/catalog_preview.png" alt="Descargar catálogo de vallas prefabricadas de hormigón en PDF" style="width: 250px;"></a>
 
                             </div>
 
