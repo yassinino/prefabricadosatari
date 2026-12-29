@@ -1,4 +1,4 @@
-name: Publicar pie comercial y accesibilidad Atari
+name: Publicar aclaración de cimentación Atari
 on:
   push:
     branches: [main]
@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.event.before == '88e12c0359f0dba7f46744526ba462b9705d4a4f'
+    if: github.event.before == 'b808983442cffe605caf8402dfb10edc6f8074c5'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -40,10 +40,10 @@ jobs:
               assert result['path'] == path and result['encoding'] == 'base64'
               return base64.b64decode(result['content'])
           import subprocess
-          paths = ["resources/views/components/footer.blade.php"]
+          paths = ["resources/views/livewire/instalacion.blade.php"]
           changes = {}
           for path in paths:
-              old, new = github_file('6bae5bd74e987e6881c7aef8e635bfe20d557f67'), github_file(after)
+              old, new = github_file('cb2f38e28bb5c2a5ef45b6ba6616bc7252eaace7'), github_file(after)
               assert old != new and new.strip(), path
               if not path.endswith('.blade.php'):
                   subprocess.run(['php','-l'], input=new, check=True)
@@ -95,7 +95,7 @@ jobs:
                       assert retrieve(path) == new
                       print('VERIFIED',path,flush=True)
                   import time
-                  checks = {'/':'Fabricación en Tarragona','/about-us':'Fabricantes de vallas prefabricadas de hormigón en Tarragona'}
+                  checks = {'/instalacion-de-valla':'El sistema estándar no requiere un zócalo continuo.'}
                   for route,expected in checks.items():
                       for attempt in range(3):
                           try:
@@ -103,6 +103,8 @@ jobs:
                               with urllib.request.urlopen(req,timeout=12) as res:
                                   page = res.read().decode('utf8','replace')
                                   assert expected in page,route
+                                  assert '40 × 40 cm y 70 cm de profundidad' in page and 'El presupuesto de suministro no incluye la ejecución de la cimentación ni la mano de obra de instalación.' in page, 'INSTALLATION_DETAILS'
+                                  assert 'El precio incluirá mano de obra' not in page, 'OLD_INSTALLATION_TEXT'
                                   footer = re.search(r'<footer\b.*?</footer>', page, re.S|re.I)
                                   assert footer and '>Tarragona</a>' in footer.group() and '>Riudoms, Tarragona</a>' not in footer.group(), 'FOOTER_LOCATION'
                                   assert 'alt="Prefabricados Atari SL"' in footer.group() and 'alt="Descargar catálogo de vallas prefabricadas de hormigón en PDF"' in footer.group(), 'FOOTER_IMAGE_ALT'
