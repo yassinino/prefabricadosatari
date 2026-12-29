@@ -3,7 +3,7 @@
                 <div class="container">
                 	<!-- TITTLE START -->
                     <div class="section-head text-center">
-                        <h2>Transporte de vallas prefabricadas</h2>
+                        <h1>Transporte de vallas prefabricadas de hormigón</h1>
                     </div>
 
 
@@ -15,7 +15,7 @@
                             </div>
 
                             <div class="col-md-6" style="margin-top: 130px;">
-                                <h3>Entrega desde nuestra fábrica de Riudoms</h3>
+                                <h3>Entrega desde Tarragona</h3>
                                 <p>
                                     Puedes recoger el material en fábrica o solicitar la entrega en obra.
 
@@ -47,7 +47,7 @@
 
                             <div class="col-md-6">
                             <h2>Soluciones personalizadas</h2>
-                                <p>Para distancias más largas o requisitos especiales, como entregas urgentes o rutas complejas, le ofrecemos soluciones de transporte personalizadas. Nos adaptamos a tus necesidades para encontrar la mejor opción de entrega, garantizando una entrega eficiente y sin preocupaciones.
+                                <p>Para entregas a larga distancia o accesos especiales, consultamos las opciones con transportistas externos. El coste y las condiciones se detallan en el presupuesto.
                                 </p>
                             </div>
 
