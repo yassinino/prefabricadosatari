@@ -1,0 +1,109 @@
+name: Publicar mapa del sitio Atari
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/atari-sitemap.yml
+permissions:
+  contents: read
+concurrency:
+  group: atari-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.before == '18ddf71d39a0d9df88a0fe93892060b8a14e299d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publicar exclusivamente sitemap.xml y robots.txt
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, ssl, os, io, uuid, json, base64, urllib.request, xml.etree.ElementTree as ET, time
+          repo = 'yassinino/prefabricadosatari'
+          host = 'srv913.hstgr.io'
+          ip = '141.136.43.121'
+          before = '18ddf71d39a0d9df88a0fe93892060b8a14e299d'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          assert os.environ['GITHUB_REF'] == 'refs/heads/main'
+          assert os.environ['FTP_USERNAME'] == 'u700397088.prefabricadosatari.com'
+          event = json.load(open(os.environ['GITHUB_EVENT_PATH']))
+          assert event['before'] == before and event['after'] == os.environ['GITHUB_SHA']
+          def github_file(path, commit):
+              url = os.environ['GITHUB_API_URL'] + '/repos/' + repo + '/contents/' + path + '?ref=' + commit
+              req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  data = json.load(res)
+              assert data['path'] == path and data['encoding'] == 'base64'
+              return base64.b64decode(data['content'])
+          robots = 'public/robots.txt'
+          sitemap = 'public/sitemap.xml'
+          old = github_file(robots, 'be663b1d072d02afaa653fde0c322c8ce6d75dba')
+          desired = {p: github_file(p, before) for p in (sitemap, robots)}
+          root = ET.fromstring(desired[sitemap])
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = [e.text for e in root.findall('s:url/s:loc', ns)]
+          assert 'https://prefabricadosatari.com/all-models' in urls
+          assert all(x.startswith('https://prefabricadosatari.com/') for x in urls)
+          assert b'Sitemap: https://prefabricadosatari.com/sitemap.xml' in desired[robots]
+          ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20)
+          temporary = None
+          def retrieve(path):
+              data = io.BytesIO()
+              ftp.retrbinary('RETR ' + path, data.write)
+              return data.getvalue()
+          def exists(path):
+              return path.rsplit('/',1)[1] in {x.rsplit('/',1)[-1] for x in ftp.nlst('public')}
+          def replace(path, expected, data):
+              global temporary
+              temporary = path + '.atari-' + uuid.uuid4().hex + '.tmp'
+              ftp.storbinary('STOR ' + temporary, io.BytesIO(data))
+              assert retrieve(temporary) == data
+              if expected is None:
+                  assert not exists(path), 'DESTINATION_APPEARED'
+              else:
+                  assert retrieve(path) == expected, 'DESTINATION_CHANGED'
+              ftp.rename(temporary, path)
+              temporary = None
+              assert retrieve(path) == data
+          try:
+              ftp.connect(ip, 21)
+              assert ftp.sock.getpeername()[0] == ip
+              ftp.host = host
+              ftp.auth()
+              ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
+              ftp.prot_p()
+              live_robots = retrieve(robots)
+              assert live_robots in (old, desired[robots]), 'ROBOTS_CHANGED_ON_SERVER'
+              live_sitemap = retrieve(sitemap) if exists(sitemap) else None
+              assert live_sitemap in (None, desired[sitemap]), 'SITEMAP_CHANGED_ON_SERVER'
+              if live_sitemap is None:
+                  replace(sitemap, None, desired[sitemap])
+              print('SITEMAP_VERIFIED_ON_HOSTINGER', flush=True)
+              if live_robots != desired[robots]:
+                  replace(robots, live_robots, desired[robots])
+              print('ROBOTS_VERIFIED_ON_HOSTINGER', flush=True)
+          finally:
+              if temporary:
+                  try:
+                      ftp.delete(temporary)
+                  except ftplib.all_errors:
+                      print('TEMPORARY_FILE_CLEANUP_FAILED')
+              ftp.close()
+          for path, data in desired.items():
+              url = 'https://prefabricadosatari.com/' + path.split('/')[-1]
+              for attempt in range(5):
+                  try:
+                      req = urllib.request.Request(url + '?atari-check=' + str(time.time_ns()), headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req, timeout=12) as res:
+                          assert res.status == 200 and res.read().strip() == data.strip()
+                      print('PUBLIC_VERIFIED', url, flush=True)
+                      break
+                  except (OSError, AssertionError):
+                      if attempt == 4:
+                          raise
+                      time.sleep(3)
+          PY
