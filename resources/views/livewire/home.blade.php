@@ -104,8 +104,12 @@
                     <div class="section-head text-center">
                         <h1 class="black">Vallas prefabricadas de hormigón en Tarragona</h1>
                         <p>
-                        La tecnología e innovación invertidas a lo largo de los años en el proceso de fabricación y el diseño de los paneles dan como resultado elementos de vallado de hormigón de la mejor calidad, con una estética especial.
+                        Fabricamos en Riudoms (Tarragona) paneles y pilares prefabricados de hormigón para cerrar parcelas, fincas, jardines y propiedades. Nuestro sistema modular SIVADEPRHO permite elegir el diseño y alturas estándar de 0,50 a 2 metros. Suministramos el material en España y presupuestamos el transporte por separado.
                         </p>
+                        <div class="m-t20">
+                            <a href="/contact" class="site-button m-r10 m-b10">Solicitar presupuesto</a>
+                            <a href="/calculadora-vallados" class="site-button m-b10">Calcular paneles y pilares</a>
+                        </div>
                     </div>
                     <!-- TITLE END -->
                     
