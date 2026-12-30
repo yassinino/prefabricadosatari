@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://prefabricadosatari.com/sitemap.xml
